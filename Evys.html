@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroLoop - Ficha del producto</title>
+  <style>
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: #e9edf2;
+      color: #1f2937;
+      line-height: 1.5;
+      padding: 30px 20px;
+    }
+
+    .contenedor{
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+      overflow: hidden;
+      border: 1px solid #dbe3ea;
+    }
+
+    .encabezado{
+      background: linear-gradient(135deg, #0f766e, #0ea5a4);
+      color: white;
+      padding: 24px 30px;
+    }
+
+    .encabezado h1{
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .encabezado p{
+      font-size: 15px;
+      opacity: 0.95;
+    }
+
+    .principal{
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .etiqueta{
+      background: #f8fafc;
+      border: 1px solid #dbe3ea;
+      border-radius: 12px;
+      padding: 22px 18px;
+      text-align: center;
+      min-height: 520px;
+    }
+
+    .logo-box{
+      background: #eef2f7;
+      border-radius: 10px;
+      padding: 16px 10px;
+      margin-bottom: 18px;
+      border: 1px solid #dce4ec;
+    }
+
+    .logo-svg{
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+    }
+
+    .marca{
+      font-size: 16px;
+      font-weight: bold;
+      color: #111827;
+      margin-top: 6px;
+    }
+
+    .submarca{
+      font-size: 15px;
+      font-weight: bold;
+      color: #111827;
+      margin-bottom: 18px;
+    }
+
+    .modelo{
+      font-size: 20px;
+      font-weight: bold;
+      margin: 16px 0 6px;
+      color: #111827;
+    }
+
+    .serie{
+      font-size: 17px;
+      color: #374151;
+      margin-bottom: 18px;
+    }
+
+    .barcode{
+      width: 92%;
+      height: 64px;
+      margin: 16px auto 10px;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(
+          to right,
+          #000 0px,
+          #000 2px,
+          #fff 2px,
+          #fff 4px,
+          #000 4px,
+          #000 5px,
+          #fff 5px,
+          #fff 7px,
+          #000 7px,
+          #000 10px,
+          #fff 10px,
+          #fff 12px
+        );
+      border: 1px solid #cbd5e1;
+    }
+
+    .codigo{
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      color: #111827;
+    }
+
+    .hecho{
+      font-size: 28px;
+      font-weight: bold;
+      color: #111827;
+      margin-top: 8px;
+    }
+
+    .contenido{
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tarjeta{
+      background: #ffffff;
+      border: 1px solid #dbe3ea;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .tarjeta h2{
+      font-size: 22px;
+      color: #0f766e;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #dbe3ea;
+      padding-bottom: 8px;
+    }
+
+    .tarjeta h3{
+      font-size: 18px;
+      color: #111827;
+      margin: 18px 0 10px;
+    }
+
+    .info-tecnica p{
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .info-tecnica strong{
+      color: #111827;
+    }
+
+    ol{
+      padding-left: 22px;
+      margin-top: 10px;
+    }
+
+    ol li{
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    ul{
+      padding-left: 22px;
+      margin-top: 8px;
+    }
+
+    ul li{
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .nota{
+      background: #fff7ed;
+      border-left: 5px solid #f59e0b;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .alerta{
+      background: #fef2f2;
+      border-left: 5px solid #dc2626;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .pie{
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+      color: #475569;
+      background: #f8fafc;
+      border-top: 1px solid #dbe3ea;
+    }
+
+    @media (max-width: 900px){
+      .principal{
+        grid-template-columns: 1fr;
+      }
+
+      .etiqueta{
+        min-height: auto;
+      }
+
+      .hecho{
+        font-size: 22px;
+      }
+
+      .codigo{
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="encabezado">
+      <h1>HydroLoop Ingeniería Verde</h1>
+      <p>Ficha técnica, instrucciones de ensamble, operación, mantenimiento y seguridad del sistema recirculante hidropónico vertical.</p>
+    </div>
+
+    <div class="principal">
+      <aside class="etiqueta">
+        <div class="logo-box">
+          <svg class="logo-svg" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="28,70 50,30 70,70 50,110" fill="#2c7be5"></polygon>
+            <polygon points="78,50 110,32 128,60 96,78" fill="#58b368"></polygon>
+            <text x="145" y="58" font-size="34" font-family="Arial" font-weight="700" fill="#2b2b2b">HydroLoop</text>
+            <text x="145" y="84" font-size="16" font-family="Arial" fill="#666">Ingeniería Verde</text>
+          </svg>
+        </div>
+
+        <div class="marca">HydroLoop</div>
+        <div class="submarca">Ingeniería Verde</div>
+
+        <div class="modelo">Modelo SRH-VG-01</div>
+
+        <div class="barcode"></div>
+        <div class="codigo">7502468067890</div>
+
+        <div class="hecho">Hecho en México</div>
+      </aside>
+
+      <section class="contenido">
+        <div class="tarjeta info-tecnica">
+          <h2>Información general del producto</h2>
+          <p><strong>Fabricante:</strong> Hydro Systems, Zacatelco, Tlaxcala, México. C.P. 90740.</p>
+          <p><strong>Contenido del empaque:</strong> 1 kit completo de sistema recirculante hidropónico vertical.</p>
+          <p><strong>Peso aproximado:</strong> 12.0 kg armado / 10.8 kg en empaque.</p>
+          <p><strong>Registro:</strong> Registro interno de producto: SRH-2026-001.</p>
+          <p><strong>Composición:</strong> Depósito inferior 40 L, bomba sumergible 18 W, tubo distribuidor superior, manguera de impulsión, retorno, módulos verticales de cultivo, bio-esponjas de fibra de coco con nutrientes integrados, filtro básico y kit de conexiones.</p>
+          <p><strong>Fecha de fabricación:</strong> Marzo de 2026.</p>
+          <p><strong>País de origen:</strong> México.</p>
+          <p><strong>Uso previsto:</strong> Cultivo vertical con recirculación cerrada de agua para hortalizas y plantas de porte pequeño.</p>
+          <p><strong>Advertencia:</strong> No operar la bomba sin agua. Mantener el equipo sobre superficie nivelada y protegido de conexiones eléctricas improvisadas.</p>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Instrucciones de ensamble y guía de operación</h2>
+          <ol>
+            <li>Desempacar todas las piezas sobre una superficie limpia, plana y seca. Verificar que no existan grietas en el depósito, en los tubos o en las conexiones.</li>
+            <li>Colocar el depósito inferior en la base definitiva del sistema. Debe quedar sobre una superficie nivelada para evitar vibraciones y derrames.</li>
+            <li>Instalar los módulos verticales de cultivo en la estructura o en sus puntos de fijación. Alinear los orificios para que las bio-esponjas queden orientadas hacia el frente.</li>
+            <li>Montar el tubo distribuidor superior en la parte alta del sistema y comprobar que sus salidas queden dirigidas hacia el interior de los módulos.</li>
+            <li>Introducir la bomba dentro del depósito. Conectar la manguera de impulsión desde la bomba hasta el distribuidor superior. Colocar cinta teflón si alguna unión roscada lo requiere.</li>
+            <li>Conectar el retorno de agua hacia el depósito. Confirmar que la caída por gravedad quede libre, sin dobleces ni obstrucciones.</li>
+            <li>Insertar las bio-esponjas de fibra de coco en cada alojamiento del módulo vertical. No comprimirlas en exceso; deben conservar porosidad para la raíz.</li>
+            <li>Agregar agua limpia al depósito hasta el nivel de operación. Se recomienda iniciar con agua potable o filtrada.</li>
+            <li>Conectar la bomba a la energía eléctrica y programar el temporizador. Configuración inicial sugerida: 3 minutos de operación cada 60 minutos; ajustar según temperatura, humedad y respuesta de la planta.</li>
+            <li>Realizar una prueba de funcionamiento de 10 a 15 minutos. Verificar que el agua suba, se distribuya de forma uniforme y retorne sin fugas al depósito.</li>
+          </ol>
+
+          <div class="nota">
+            <strong>Advertencia específica de ensamble:</strong> no apretar al máximo las conexiones desde el inicio. Primero alinear todo el sistema, verificar verticalidad y después dar el apriete final para evitar desajustes o tensiones innecesarias en el PVC.
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Uso adecuado del producto</h2>
+          <p>
+            El sistema debe trabajar con riego intermitente, no continuo, para evitar saturación radicular. Revisar diariamente el nivel de agua del depósito, observar si las bio-esponjas permanecen húmedas sin escurrimiento excesivo y limpiar de inmediato cualquier residuo que llegue a la bomba o al distribuidor superior.
+          </p>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Mantenimiento básico</h2>
+          <ul>
+            <li><strong>Diariamente:</strong> revisar nivel de agua, estado visual de la bomba y uniformidad del riego.</li>
+            <li><strong>Semanalmente:</strong> limpiar depósito, filtro y distribuidor superior; revisar si existen fugas o conexiones flojas.</li>
+            <li><strong>Quincenalmente:</strong> verificar que el retorno por gravedad esté libre y que no haya biofilm, algas o raíces obstruyendo el paso del agua.</li>
+            <li><strong>Mensualmente:</strong> inspeccionar cableado, temporizador y condición general de las bio-esponjas; sustituir cualquier pieza dañada.</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Seguridad y cuidado</h2>
+          <ul>
+            <li>No energizar la bomba si el depósito está vacío o con nivel insuficiente.</li>
+            <li>Mantener el cable eléctrico y el temporizador lejos de salpicaduras directas.</li>
+            <li>No permitir que niños pequeños manipulen el equipo sin supervisión.</li>
+            <li>Usar guantes al limpiar el depósito, las bio-esponjas o las conexiones internas.</li>
+            <li>No colocar el sistema sobre superficies inestables o inclinadas.</li>
+            <li>No ingerir el agua del depósito ni utilizarla para consumo humano.</li>
+          </ul>
+
+          <div class="alerta">
+            <strong>Importante:</strong> antes de cualquier limpieza o ajuste, desconectar el equipo de la energía eléctrica.
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Entorno de trabajo recomendado</h2>
+          <p>
+            Armar el equipo en una zona ventilada, con suficiente espacio para maniobrar los tubos y el depósito. Si se realiza el ensamble sobre piso delicado, colocar cartón o una manta para evitar rayaduras. Durante la operación, ubicar el sistema en un sitio con iluminación adecuada para el cultivo y acceso sencillo a limpieza y mantenimiento.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div class="pie">
+      HydroLoop Ingeniería Verde | Sistema Recirculante Hidropónico Vertical | Modelo SRH-VG-01
+    </div>
+  </div>
+</body>
+</html>
